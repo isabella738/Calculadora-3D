@@ -1,6 +1,7 @@
 using UnityEngine;
 using Buffer;
 using System;
+using PainelNamespace;
 
 public class Teclas : MonoBehaviour
 {
@@ -14,16 +15,20 @@ public class Teclas : MonoBehaviour
 
     public void Iniciar()
     {
+
         if(tecla == Acoes.clear)
         {
             Debug.Log("Clear\n");
             TeclaIgual.buf = "";
+            Painel.AtualizarPainel("0");
             return;
         }
         
+        if(TeclaIgual.buf.Length >= 16) return;
+        
         string s = tecla switch
         {
-            Acoes.sqrt => "sqrt",
+            Acoes.sqrt => "√",
             Acoes.porcento => "%",
             Acoes.divisao => "/",
             Acoes.mult => "x",
@@ -35,5 +40,6 @@ public class Teclas : MonoBehaviour
 
         Debug.Log(s);
         TeclaIgual.buf += s;
+        Painel.AtualizarPainel(TeclaIgual.buf);
     }
 }

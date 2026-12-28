@@ -25,7 +25,7 @@ namespace Calculadora
             int numSize = 0;
             int point = 0;
 
-            if(s.Length >= 100)
+            if(s.Length >= 16)
             {
                 error = true;
                 Debug.Log("Expressão grande demais.");
@@ -44,7 +44,7 @@ namespace Calculadora
                     case 'x': tipo=3; break;
                     case '/': tipo=4; break;
                     case '%': tipo=5; break;
-                    case 's': tipo=6; k+=3; break;
+                    case '√': tipo=6; break;
                     case '.': tipo=7; point = 1; readingNumber = true; break;
                     default : 
                         readingNumber = true;
@@ -99,6 +99,12 @@ namespace Calculadora
                         return;
                     }
 
+                    if(item[i+1].valor < 0){
+                        error = true;
+                        Debug.Log("Raiz de numero negativo");
+                        return;
+                    }
+
                     item[i].valor = Math.Sqrt(item[i+1].valor);
                     item[i].tipo = 0;
                     tam--;
@@ -116,7 +122,7 @@ namespace Calculadora
                 if(
                     (item[i].tipo != 0 && i == k-1) || // ultimo item não deve ser operador
                     (i == 0  && item[i].tipo != 0) || // primeiro item deve ser número
-                    (item[i].tipo != 0 && item[i-1].tipo != 0 && item[i+1].tipo != 0) // o antecessor e sucessor de um 
+                    (item[i].tipo != 0 && (item[i-1].tipo != 0 || item[i+1].tipo != 0)) // o antecessor e sucessor de um 
                     // operador devem ser números
                 )
                 { 
